@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oceanstar - 예약하기 (Design 3)</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #F0F8FF;
+            /* Alice Blue */
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #006994;
+            letter-spacing: 1px;
+        }
+
+        .lang-toggle {
+            display: flex;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .lang-button {
+            padding: 5px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-button.active {
+            background-color: #006994;
+            color: white;
+        }
+
+        .lang-button:hover:not(.active) {
+            background-color: #e0f0f8;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 105, 148, 0.1);
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .card-image {
+            flex: 2;
+            background-color: #006994;
+            background-image: url('https://images.unsplash.com/photo-1616719117604-035174092b3c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            min-height: 300px;
+            /* For mobile */
+        }
+
+        .card-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .card-image-text {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            right: 30px;
+            color: white;
+            z-index: 10;
+        }
+
+        .card-image-text h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .card-image-text p {
+            margin: 5px 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .card-form {
+            flex: 3;
+            padding: 40px;
+        }
+
+        .form-header {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+
+        .form-header h1 {
+            font-size: 24px;
+            color: #333;
+            margin: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .field label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            background-color: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            background-color: white;
+            border-color: #006994;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 105, 148, 0.1);
+        }
+
+        .submit-area {
+            margin-top: 30px;
+            text-align: right;
+        }
+
+        .submit-btn {
+            background-color: #006994;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #00567a;
+        }
+
+        /* Extra Content (Reviews & Info) */
+        .info-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 900px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .info-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #006994;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .detail-item i {
+            font-size: 30px;
+            color: #006994;
+            margin-bottom: 10px;
+        }
+
+        .detail-item h4 {
+            font-size: 16px;
+            margin: 0 0 5px;
+        }
+
+        .detail-item p {
+            font-size: 13px;
+            color: #666;
+            margin: 0;
+        }
+
+        .review-list {
+            margin-top: 30px;
+        }
+
+        .review-row {
+            padding: 15px 0;
+            border-bottom: 1px solid #f5f5f5;
+            display: flex;
+            align-items: center;
+        }
+
+        .review-avatar {
+            width: 40px;
+            height: 40px;
+            background: #eee;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #006994;
+            font-weight: bold;
+        }
+
+        .review-content strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .review-content span {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .review-stars {
+            color: #f1c40f;
+            font-size: 12px;
+            margin-left: auto;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                flex-direction: column;
+            }
+
+            .card-image {
+                height: 200px;
+                flex: none;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: span 1;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">OCEANSTAR</div>
+        <div class="lang-toggle">
+            <div class="lang-button active">KR</div>
+            <div class="lang-button">EN</div>
+        </div>
+    </header>
+
+    <main>
+        <div class="card">
+            <div class="card-image">
+                <div class="card-image-text">
+                    <h2>Turtle Snorkeling</h2>
+                    <p>Discover the underwater world</p>
+                    <div
+                        style="margin-top: 10px; font-size: 12px; background: rgba(0,0,0,0.3); display: inline-block; padding: 5px 10px; border-radius: 15px;">
+                        <i class="fab fa-google"></i> 4.9 (6,000+ Reviews)
+                    </div>
+                </div>
+            </div>
+            <div class="card-form">
+                <div class="form-header">
+                    <h1>예약 상세 정보</h1>
+                </div>
+
+                <form class="form-grid">
+                    <div class="field">
+                        <label>성 (Last Name)</label>
+                        <input type="text" placeholder="Lee">
+                    </div>
+                    <div class="field">
+                        <label>이름 (First Name)</label>
+                        <input type="text" placeholder="Sohee">
+                    </div>
+
+                    <div class="field">
+                        <label>성인 인원</label>
+                        <select>
+                            <option>1</option>
+                            <option selected>2</option>
+                            <option>3</option>
+                            <option>4+</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>아동 인원 (만 7세 이하)</label>
+                        <select>
+                            <option>0</option>
+                            <option>1</option>
+                            <option>2</option>
+                        </select>
+                    </div>
+
+                    <div class="field full-width">
+                        <label>연락처</label>
+                        <input type="tel" placeholder="010-1234-5678">
+                    </div>
+
+                    <div class="field full-width">
+                        <label>이메일</label>
+                        <input type="email" placeholder="email@address.com">
+                    </div>
+
+                    <div class="field full-width">
+                        <label>픽업 호텔</label>
+                        <select>
+                            <option value="">호텔을 선택해주세요</option>
+                            <option value="hilton">Hilton Hawaiian Village</option>
+                            <option value="sheraton">Sheraton Waikiki</option>
+                        </select>
+                    </div>
+
+                    <div class="field full-width">
+                        <label>기타 요청사항</label>
+                        <textarea rows="3"></textarea>
+                    </div>
+
+                    <div class="submit-area full-width">
+                        <button type="button" class="submit-btn" onclick="alert('예약 페이지 디자인 시안입니다.')">예약하기</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h3 class="info-title">Why Oceanstar?</h3>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <i class="fas fa-ship"></i>
+                    <h4>Premium Tour</h4>
+                    <p>스노클링, 씨스쿠터, 카약 등 5종 액티비티 포함</p>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-bus"></i>
+                    <h4>Free Pickup</h4>
+                    <p>와이키키 지역 내 호텔 무료 왕복 픽업</p>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-camera"></i>
+                    <h4>GoPro Photo</h4>
+                    <p>베테랑 크루가 찍어주는 인생 수중 사진</p>
+                </div>
+            </div>
+
+            <div class="review-list">
+                <h3 class="info-title" style="margin-top: 30px;">User Reviews</h3>
+                <div class="review-row">
+                    <div class="review-avatar">K</div>
+                    <div class="review-content">
+                        <strong>Kim Min-su</strong>
+                        <span>"거북이가 정말 눈앞에 있습니다. 최고의 경험!"</span>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                </div>
+                <div class="review-row">
+                    <div class="review-avatar">A</div>
+                    <div class="review-content">
+                        <strong>Amy Williams</strong>
+                        <span>"The crew was fantastic. Safe and fun for kids too."</span>
+                    </div>
+                    <div class="review-stars">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>

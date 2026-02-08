@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oceanstar - 예약하기 (Design 2)</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            height: 100%;
+            display: flex;
+            background-color: white;
+            color: #333;
+            overflow: hidden;
+            /* Prevent body scroll, handle in split */
+        }
+
+        /* Left Side - Visual */
+        .visual-side {
+            flex: 0 0 40%;
+            background-color: #006994;
+            background-size: cover;
+            background-position: center;
+            background-image: url('https://images.unsplash.com/photo-1544551763-46a81331d28d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 60px;
+            color: white;
+        }
+
+        .visual-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 105, 148, 0.8), rgba(0, 40, 80, 0.4));
+            z-index: 1;
+        }
+
+        .visual-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-name {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .visual-text h2 {
+            font-size: 48px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .visual-reviews {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .google-rating {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .google-rating i {
+            margin-right: 10px;
+        }
+
+        .review-count {
+            font-size: 14px;
+            opacity: 0.8;
+            font-weight: 400;
+        }
+
+        /* Right Side - Scrollable Content */
+        .content-side {
+            flex: 1;
+            overflow-y: auto;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+
+        .top-nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            z-index: 100;
+            border-bottom: 1px solid #eee;
+        }
+
+        .lang-switch span {
+            cursor: pointer;
+            color: #aaa;
+            margin-left: 10px;
+            font-weight: 600;
+        }
+
+        .lang-switch span.active {
+            color: #006994;
+            text-decoration: underline;
+        }
+
+        .main-content {
+            padding: 40px 80px 80px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #006994;
+            margin-bottom: 20px;
+            border-left: 4px solid #006994;
+            padding-left: 15px;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .info-item i {
+            color: #006994;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .info-item h4 {
+            margin: 0 0 5px;
+            font-size: 16px;
+        }
+
+        .info-item p {
+            margin: 0;
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Schedule List */
+        .schedule-list li {
+            margin-bottom: 10px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .schedule-list i {
+            color: #006994;
+            width: 25px;
+        }
+
+        /* Form */
+        .form-container {
+            background: white;
+            border: 1px solid #eee;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Inputs (Same as before) */
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 12px 0;
+            border: none;
+            border-bottom: 2px solid #eee;
+            font-family: inherit;
+            font-size: 16px;
+            color: #333;
+            background: transparent;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-bottom-color: #006994;
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        .book-btn {
+            background-color: #006994;
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 105, 148, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Reviews List */
+        .review-item {
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .review-stars {
+            color: #f1c40f;
+        }
+
+        .review-body {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #555;
+        }
+
+        /* Mobile */
+        @media (max-width: 900px) {
+            body {
+                flex-direction: column;
+                overflow: auto;
+            }
+
+            .visual-side {
+                flex: none;
+                height: 300px;
+                padding: 30px;
+            }
+
+            .content-side {
+                flex: none;
+                overflow: visible;
+            }
+
+            .main-content {
+                padding: 30px 20px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="visual-side">
+        <div class="visual-overlay"></div>
+        <div class="visual-content">
+            <div class="brand-name">Oceanstar</div>
+            <div class="visual-text">
+                <h2>Experience Hawaii's Best</h2>
+                <p>Join 6,000+ happy customers on the ultimate turtle snorkeling adventure.</p>
+            </div>
+            <div class="visual-reviews">
+                <div class="google-rating">
+                    <i class="fab fa-google"></i> 4.9 <span style="font-size:16px; font-weight:400; margin-left:5px;">/
+                        5.0</span>
+                </div>
+                <div class="review-count">Based on 6,000+ Reviews</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-side">
+        <div class="top-nav">
+            <div class="lang-switch">
+                <span class="active">KR</span> | <span>EN</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Product Details -->
+            <div class="section">
+                <h3 class="section-title">Why Oceanstar?</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>All-In-One Activity</h4>
+                        <p>거북이 스노클링 + 씨스쿠터 + 카약 + 패션보트 등 5종 포함</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-camera"></i>
+                        <h4>Free Photos</h4>
+                        <p>전문 크루가 찍어주는 인생샷 (GoPro 대여시)</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-utensils"></i>
+                        <h4>Snacks Included</h4>
+                        <p>신라면, 무스비, 커피, 음료 무제한 제공</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-bus"></i>
+                        <h4>Waikiki Pickup</h4>
+                        <p>와이키키 내 호텔 무료 픽업/샌딩 포함</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">Course Schedule</h3>
+                <ul class="schedule-list" style="list-style: none; padding: 0;">
+                    <li><i class="far fa-clock"></i> <strong>1부 (Morning)</strong>: 07:30 - 11:30 (월~토)</li>
+                    <li><i class="far fa-clock"></i> <strong>2부 (Lunch)</strong>: 10:30 - 14:30 (월~토)</li>
+                    <li><i class="far fa-clock"></i> <strong>Sunset</strong>: 15:30 - 19:15 (월~목)</li>
+                </ul>
+                <p style="font-size: 13px; color: #888; margin-top: 10px;">* 투어 시간은 픽업/샌딩 시간이 포함된 총 소요 시간입니다.</p>
+            </div>
+
+            <!-- Booking Form -->
+            <div class="section">
+                <h3 class="section-title">Reservation</h3>
+                <div class="form-container">
+                    <form>
+                        <div class="row">
+                            <div class="col input-group">
+                                <label>Last Name (성)</label>
+                                <input type="text" placeholder="Kim">
+                            </div>
+                            <div class="col input-group">
+                                <label>First Name (이름)</label>
+                                <input type="text" placeholder="Minji">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col input-group">
+                                <label>Adults (성인)</label>
+                                <input type="number" value="2" min="1">
+                            </div>
+                            <div class="col input-group">
+                                <label>Children (아동)</label>
+                                <input type="number" value="0" min="0">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Phone Number (연락처)</label>
+                            <input type="tel" placeholder="+82 10-1234-5678">
+                        </div>
+
+                        <div class="input-group">
+                            <label>Hotel Pickup</label>
+                            <select>
+                                <option value="">호텔 선택</option>
+                                <option value="hilton">Hilton Hawaiian Village</option>
+                                <option value="sheraton">Sheraton Waikiki</option>
+                            </select>
+                        </div>
+
+                        <button type="button" class="book-btn" onclick="alert('예약 프로세스 진행')">Book Now</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Reviews List -->
+            <div class="section">
+                <h3 class="section-title">Recent Reviews</h3>
+                <div class="review-item">
+                    <div class="review-header">
+                        <strong>Park S.</strong>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                    <div class="review-body">
+                        "부모님 모시고 갔는데 너무 좋아하셨어요. 거북이도 많이 보고 직원분들이 정말 친절합니다!"
+                    </div>
+                </div>
+                <div class="review-item">
+                    <div class="review-header">
+                        <strong>Sarah L.</strong>
+                        <div class="review-stars">★★★★★</div>
+                    </div>
+                    <div class="review-body">
+                        "Best snorkeling tour in Oahu! The crew was super fun and helpful. Saw huge turtles!"
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
